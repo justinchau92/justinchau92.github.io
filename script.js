@@ -89,7 +89,7 @@ const SIDE = [
 
   const card = (c) => `<article class="card${c.placeholder ? ' slot' : ''}">${c.when ? `<span class="when">${esc(c.when)}</span>` : ''}<h3>${c.link ? `<a href="${esc(c.link)}">${esc(c.name)}</a>` : esc(c.name)}</h3><p>${esc(c.text)}</p></article>`;
   $('work-grid').innerHTML = WORK.map(card).join('');
-  $('side-grid').innerHTML = SIDE.map(card).join('');
+  if ($('side-grid')) $('side-grid').innerHTML = SIDE.map(card).join('');
 
   // Contact form: sends through Formspree so your email address stays private.
   const form = $('form');
