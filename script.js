@@ -44,9 +44,7 @@ const WORK = [
 
 // Side projects. Replace the placeholders with { name, text, link }.
 const SIDE = [
-  { name: 'Side project coming soon', text: 'One line on what it does, the stack, and a link to try it.', placeholder: true },
-  { name: 'Side project coming soon', text: 'A good spot for an AI experiment, like an assistant for quote configuration.', placeholder: true },
-  { name: 'Side project coming soon', text: 'One line on what it does, the stack, and a link to try it.', placeholder: true }
+  { when: 'Open source, C++', name: 'CPQ Formula Tools for Notepad++', text: 'A Notepad++ plugin that makes SAP CPQ formulas readable. It formats nested IF blocks, shows the formula as a clickable tree, and flags unbalanced brackets before you paste back into CPQ.', link: 'https://github.com/justinchau92/SAP-CPQ-Formula-Tool-for-Notepad-' }
 ];
 
 /* ------------------------------------------------------------------ */
