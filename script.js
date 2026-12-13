@@ -86,6 +86,7 @@ const SIDE = [
   });
   $('approve').addEventListener('click', () => { approved = true; render(); $('approved').querySelector('a').focus(); });
   $('reset').addEventListener('click', () => { approved = false; render(); $('approve').focus(); });
+  render(); // fill the quote first, so nothing below can leave it empty
 
   const card = (c) => `<article class="card${c.placeholder ? ' slot' : ''}">${c.when ? `<span class="when">${esc(c.when)}</span>` : ''}<h3>${c.link ? `<a href="${esc(c.link)}">${esc(c.name)}</a>` : esc(c.name)}</h3><p>${esc(c.text)}</p></article>`;
   $('work-grid').innerHTML = WORK.map(card).join('');
