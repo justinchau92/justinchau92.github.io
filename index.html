@@ -3,16 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Macro Deck</title>
-<style>
-  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 48px auto; padding: 0 20px; line-height: 1.6; color: #222; }
-  a { color: #1a5fd0; }
-</style>
+<title>Justin Chau, SAP CPQ consultant</title>
+<meta name="claude:search" content="A personal portfolio website for an SAP CPQ consultant, built as an interactive quote builder. Visitors tick what their team needs and a live quote fills in with past projects that prove each skill, then approve it to get contact details. Clean white and navy layout with orange selections, plus about, past projects and side projects sections.">
+<meta name="description" content="Justin Chau is a techno-functional SAP CPQ consultant in Vancouver. Build a quote to see where he has already delivered what your team needs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<h1>My Macro Deck</h1>
-<p>This is a personal setup of Macro Deck, an open-source control panel that runs on my own computer and shows information on my tablet.</p>
-<p>It uses Google sign-in only so that Macro Deck can read <strong>my own</strong> Google Calendar and show my upcoming events on my deck. It is not offered to anyone else.</p>
-<p><a href="privacy.html">Privacy policy</a></p>
+<a class="skip" href="#build">Skip to the quote builder</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#">Justin Chau</a>
+    <nav aria-label="Main">
+      <a href="#build">Build a quote</a>
+      <a href="#about">About</a>
+      <a href="#work">Projects</a>
+      <a href="#side">Side projects</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1>Configure<br>Justin Chau.</h1>
+    <p class="lede">Techno-functional SAP consultant in Vancouver. For seven years I’ve taken CPQ and SAP Commerce programs from discovery workshops to go-live. I build quoting systems for a living, so this site is one.</p>
+    <p class="hint">Pick what your team needs. The quote fills in with where I’ve already delivered it.</p>
+  </section>
+
+  <section id="build" class="wrap builder" aria-labelledby="build-h">
+    <div class="needs">
+      <h2 id="build-h">What does your team need?</h2>
+      <p>Choose as many as you like.</p>
+      <div id="opts" class="opts"></div>
+    </div>
+
+    <article class="quote" aria-live="polite">
+      <div class="q-head">
+        <div>
+          <p>Quote JC-2026 for</p>
+          <h2>Your team</h2>
+        </div>
+        <span id="status" class="status">Draft</span>
+      </div>
+      <div class="q-cols" aria-hidden="true"><span>Line item</span><span>Already delivered at</span></div>
+      <ul id="lines" class="lines"></ul>
+      <p id="empty" class="empty" hidden>Pick a need on the left to add line items.</p>
+      <dl class="totals">
+        <div><dt>Line items</dt><dd id="count">0</dd></div>
+        <div><dt>Clients behind them</dt><dd id="clients">0</dd></div>
+        <div><dt>Certified</dt><dd class="small">SAP CPQ Associate</dd></div>
+      </dl>
+      <button id="approve" class="approve" type="button">Approve quote</button>
+      <div id="approved" class="approved" hidden>
+        <strong>Approved. Let’s talk.</strong>
+        <span><a href="#contact">Send me a message</a>, <a href="https://www.linkedin.com/in/justinchau92">connect on LinkedIn</a>, or grab the <a href="assets/resume.pdf">resume</a>.</span>
+        <button id="reset" class="link-btn" type="button">Start a new quote</button>
+      </div>
+      <span id="stamp" class="stamp" aria-hidden="true" hidden>Approved</span>
+    </article>
+  </section>
+
+  <section id="about" class="band" aria-labelledby="about-h">
+    <div class="wrap about">
+      <figure class="photo">
+        <img src="assets/photo.jpg" alt="Justin Chau" width="480" height="600" onerror="this.parentNode.classList.add('empty-photo');this.remove()">
+        <figcaption class="ph-note">Photo goes here. Save it as assets/photo.jpg.</figcaption>
+      </figure>
+      <div class="about-text">
+        <h2 id="about-h">Between the business and the build</h2>
+        <p>I’m most useful in the room where a messy process has to become a working system. I run the workshops, write the blueprints and roadmaps, and then write the scripts, APIs and pricing logic that make them real.</p>
+        <p>That mix has carried me through full-lifecycle implementations for global manufacturers like Toyota Material Handling, Grundfos and Schlumberger, first at VASS Canada and now at Avanade.</p>
+        <p>Next, I want to bring it to larger transformation programs, including where AI fits into enterprise platforms.</p>
+        <dl class="facts">
+          <div><dt>Based in</dt><dd>Vancouver, Canada</dd></div>
+          <div><dt>Consulting since</dt><dd>2018</dd></div>
+          <div><dt>Certified</dt><dd>SAP CPQ Associate</dd></div>
+          <div><dt>Studied</dt><dd>BTech, Computer Systems, BCIT</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="wrap" aria-labelledby="work-h">
+    <h2 id="work-h" class="sec-h">Past projects</h2>
+    <p class="sec-p">Client work at VASS Canada (2018–2023) and Avanade (2023–now).</p>
+    <div id="work-grid" class="grid"></div>
+  </section>
+
+  <section id="side" class="wrap" aria-labelledby="side-h">
+    <h2 id="side-h" class="sec-h">Side projects</h2>
+    <p class="sec-p">Things I build outside client work.</p>
+    <div id="side-grid" class="grid"></div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h">Let’s build the next one.</h2>
+      <p>Open to SAP CPQ consulting and enterprise AI and technology consulting roles.</p>
+      <div class="contact-grid">
+        <form id="form" class="form" action="https://formspree.io/f/meakgleb" method="POST">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+          <label for="f-email">Your email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" rows="5" required></textarea>
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Send message</button>
+          <p id="form-note" class="form-note" role="status"></p>
+        </form>
+        <div class="other">
+          <p>Or find me here:</p>
+          <a class="btn ghost" href="https://www.linkedin.com/in/justinchau92">LinkedIn</a>
+          <a class="btn ghost" href="assets/resume.pdf">Resume (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>Justin Chau, Vancouver, Canada</span>
+  <span>SAP CPQ, SAP Commerce Cloud, S/4HANA integration, Python, SQL, JavaScript, REST and SOAP APIs</span>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
